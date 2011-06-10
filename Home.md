@@ -1,1 +1,4 @@
-Welcome to the activewarehouse-etl wiki!
+Welcome to the currently small-ish activewarehouse-etl wiki!
+
+* [[Documentation]]
+* [[Sample applications]]
