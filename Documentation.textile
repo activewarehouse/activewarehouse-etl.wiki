@@ -1,3 +1,5 @@
+*This guide needs updating! Work in progress*
+
 h1. Introduction
 
 The largest and most complex phase of any data warehouse project is the Extract-Transform-Load process. This process involves the extraction of data from source systems, transformation of that data so it conforms to standardized values and conventions and loading of the data into the data warehouse. ActiveWarehouse ETL, a subproject of the ActiveWarehouse open source project, will help with the ETL development process.
@@ -9,16 +11,16 @@ h1. Installing
 To install ActiveWarehouse ETL you must first install Ruby and Rubygems. Once you have a functioning Ruby and Rubygems installation you can install by simply running gem install:
 
 <pre>
-  sudo gem install activewarehouse-etl
+  gem install activewarehouse-etl
 </pre>
 
 If you are installing this into a Ruby on Rails project then you may instead use activewarehouse-etl as a plugin.
 
- <code>[rails root]$ script/plugin install git://github.com/aeden/activewarehouse-etl.git</code>
+ <code>[rails root]$ script/plugin install git://github.com/activewarehouse/activewarehouse-etl.git</code>
 
 Or you may simply clone the repository into some place on your Ruby load path.
 
-<code> git clone http://github.com/aeden/activewarehouse-etl.git</code>
+<code> git clone http://github.com/activewarehouse/activewarehouse-etl.git</code>
 
 Note that if you do not use the gem install you will still require Ruby Gems and all the other dependencies listed below.  Further, the <code>etl</code> executable will reside in <code>activewarehouse-etl/bin</code>. You must either link to etl from somewhere in your PATH or run it by specifying the full directory path <code>/path/to/activewarehouse-etl/bin/etl</code>
 
