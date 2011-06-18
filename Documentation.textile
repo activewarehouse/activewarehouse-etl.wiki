@@ -966,6 +966,93 @@ Slowly changing dimensions require special treatment in a data warehouse. There 
 
 Currently ActiveWarehouse ETL supports type 1 and type 2 slowly changing dimension implementation. Note that type 2 slowly changing dimensions will be relatively slow because they must delete records during execution to avoid duplicates.
 
+Population of slowly changing dimensions can be implemented by specifying the :scd hash as well as the :natural_key and :scd_fields arrays in the destination configuration.  For example, the following implements a type 2 SCD:
+
+<pre class="ruby">
+destination :dimension_out, {
+  :type => :database,
+  :target => :database_target,
+  :database => "database_name",
+  :table => "dimension_table_name",
+  :truncate => false,
+  :natural_key => [ :customer_code ],
+  :scd_fields => [ :customer_address,
+                   :customer_city,
+                   :customer_zone,
+                   :customer_postal_code,
+                   :customer_country ],
+  :scd => {
+    :dimension_target => :database_target,
+    :dimension_table => "dimension_table_name",
+    :type => 2,
+    :effective_date_field => :effective_start,
+    :end_date_field => :effective_end,
+    :latest_version_field => :latest
+  }
+},
+{ :order => [
+    :id,
+    :customer_code,
+    :customer_address,
+    :customer_city,
+    :customer_zone,
+    :customer_postal_code,
+    :customer_country,
+    :effective_start,
+    :effective_end,
+    :latest ],
+  :virtual => {
+    :id => ETL::Generator::SurrogateKeyGenerator.new( :target => :database_target,
+                                                      :table => "dimension_table_name",
+                                                      :column => "id" )
+  }
+}
+</pre>
+
+<dl class="options">
+  <dt>:natural_key</dt>
+  <dd>An array of symbols corresponding to the columns that uniquely identify a member.</dd>
+</dl>
+<dl class="options">
+  <dt>:scd_fields</dt>
+  <dd>An array of symbols corresponding to the columns that can change with respect to that entity (in the above example it consisted of customer address data)</dd>
+</dl>
+<dl class="options">
+  <dt>:scd</dt>
+  <dd>A hash containing SCD workflow configuration data.</dd>
+</dl>
+
+Within the :scd hash:
+
+<dl class="options">
+  <dt>:dimension_target</dt>
+  <dd>database connection (defined in database.yml) where the dimension table lives.</dd>
+</dl>
+<dl class="options">
+  <dt>:dimension_table</dt>
+  <dd>String containing the name of the dimension table.  This is necessary (especially when using a file destination) because activewarehouse-etl must query the table during execution.</dd>
+</dl>
+<dl class="options">
+  <dt>:type</dt>
+  <dd>Integer corresponding to the type of change to be implemented on the dimension as a whole.  Currently only 1 or 2 is supported.</dd>
+</dl>
+<dl class="options">
+  <dt>:effective_date_field</dt>
+  <dd>The name of the column that represents the "start date" of the record.</dd>
+</dl>
+<dl class="options">
+  <dt>:end_date_field</dt>
+  <dd>The name of the column that represents the "end date" of the record.  This will be set to the date 9999-12-31 for currently active members.</dd>
+</dl>
+<dl class="options">
+  <dt>:latest_version_field</dt>
+  <dd>The name of the column that holds a boolean indicating whether the record is the latest version (each member, defined by the natural key, will have only one record with this column set to true)</dd>
+</dl>
+<dl class="options">
+  <dt>:non_evolving_fields</dt>
+  <dd>An array of columns that should not have any changes applied (source changes will be lost).  The primary key is added to this array during the etl process.  This is currently only valid for type 1 SCD changes.</dd>
+</dl>
+
 h1. Pre Processors
 
 Pre-processors are executed before the ETL pipeline begins.
