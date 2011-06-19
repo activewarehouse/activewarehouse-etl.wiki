@@ -1080,19 +1080,6 @@ post_process :bulk_import, {
   :table => 'person_dimension'
 }</pre>
 
-The common idiom of merging the database information is also often used here:
-
-<pre class="ruby">
-dbconfig = ActiveRecord::Base.configurations['production'].symbolize_keys
-output_columns = [:first_name, :last_name, :email]
-post_process :bulk_import, {
-  :file => 'person_dimension.txt',
-  :columns => output_columns,
-  :field_separator => ',',
-  :target => :data_warehouse,
-  :table => 'person_dimension'
-}</pre>
-
 h2. Encode
 
 The encode processor uses the "Ruby Iconv library":http://www.ruby-doc.org/stdlib/libdoc/iconv/rdoc/index.html to convert a file from one encoding to another, line by line.
