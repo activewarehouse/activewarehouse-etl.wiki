@@ -1096,11 +1096,15 @@ post_process :encode, {
 
 h1. Screens
 
-Screens provide a means for checking data validity after data has passed through the ETL pipeline and before it is loaded into the production system. Screens can be configured to either report a warning message, raise an error that causes just the current job to terminate, or exit the system completely if the error is fatal.
+Screens provide a means for checking data validity after data has passed through the ETL pipeline. Screens can be configured to either report a warning message, raise an error that causes just the current job to terminate, or exit the system completely if the error is fatal.
 
 Testing inside screen blocks is accomplished using the assertion methods available in Test::Unit::Assertions from the Ruby core library.
 
-An example of a screen:
+Screens come in two flavours.
+
+h2. screen
+
+"Regular" screens are executed before post-processes, to provide an opportunity to detect an error before the data is loaded into the production system.
 
 <pre class="ruby">
   screen(:warning) {
@@ -1111,6 +1115,17 @@ An example of a screen:
 </pre>
 
 In the example above, two connections are retrieved, one to the operational database and one to the data warehouse. Then a SQL query is executed against each connection and the results are tested for equality. Note that the result from the operational database is incremented by 1, which would be common if you include an "Unknown" person in the person_dimension to handle cases of people missing from the dimension but referenced in a fact record.
+
+h2. after_post_process_screen
+
+You can also test out things after the post-processes have been executed, dependending on your needs.
+
+<pre class="ruby">
+  after_post_process_screen(:fatal) {
+    ...
+    assert_equal ...
+  }
+</pre>
 
 h1. Execution Engine
 
