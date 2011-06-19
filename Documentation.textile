@@ -732,7 +732,7 @@ Row processors can be applied either directly after the data is read from the so
 
 h3. Check Exist Processor
 
-Row processor that checks to see whether or not the row already exists in the destination data store.
+Row processor that checks to see whether or not the row already exists in the destination data store, then removes the row from the pipeline unless it already exists in the destination.
 
 Options:
 
@@ -747,7 +747,7 @@ Options:
   <dd>An array of symbols for columns that should be included in the query conditions. If this option is not specified then all of the columns in the row will be included in the conditions (unless :skip is specified).</dd>
 </dl>
 
-If there are no rows in the target table then this processor will be bypassed. If there are rows then each row will be checked against the target database table. Rows included in the skip list will not be checked.
+If there are no rows in the target table then this processor will be bypassed. If there are rows then each row will be checked against the target database table.
 
 Note that this transform actually goes to the target database each time through so it will be a significant bottleneck in processing.
 
