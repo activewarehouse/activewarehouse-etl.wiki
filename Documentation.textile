@@ -65,12 +65,6 @@ h2. Batching
 
 As of version 0.9, ActiveWarehouse ETL now includes a batch execution system. Batch files end with .ebf which stands for "ETL Batch File". The batch file contains directives which are applicable to the entire process. Directives are executed in the order in which they appear in the batch file.
 
-h2. Error threshold
-
-By default, processing will stop if more than 100 errors are encountered. You can customize this threshold in each control file or batch file:
-
-<pre class="ruby">set_error_threshold 50</pre>
-
 h3. Run Directive
 
 The run directive indicates an ETL control file to run. For example, to execute the person_dimension.ctl control file you would include the following in the batch file:
@@ -91,6 +85,12 @@ The temp tables directive will affect the following processors:
 * truncate
 
 It also affects the database source and database destination implementations.
+
+h2. Error threshold
+
+By default, processing will stop if more than 100 errors are encountered. You can customize this threshold in each control file or batch file:
+
+<pre class="ruby">set_error_threshold 50</pre>
 
 h1. Extract
 
