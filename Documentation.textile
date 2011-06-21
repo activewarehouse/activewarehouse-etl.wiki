@@ -814,6 +814,18 @@ There is also a shortcut for this:
 
 Note that the copy shortcut executes as an after_read processor. If you need to copy a field *after* applying other transforms then you will need to use the :copy_field processor explicitly.
 
+h3. Ensure Fields Presence Processor
+
+The ensure fields presence processor will ensure each row includes at least the specified keys.
+
+For example:
+
+<pre class="ruby">after_read :ensure_fields_presence, { :fields => [:first_name, :last_name]}</pre>
+
+If one row doesn't have a :first_name key, the processing will raise an error on this row.
+
+Note that the value provided for the key can be nil without raising an error.
+
 h3. Rename Field Processor
 
 The rename field processor renames the specified field.
