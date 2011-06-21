@@ -630,9 +630,9 @@ h3. Foreign Key Lookup Transform
 Transform a natural key into its foreign key equivalent.
 
 For example, given:
-   the field <code>attendee_id</code> initially contains the string value "My Name is Smith" ;
-   the target model ActiveRecord class is <code>Attendee</code>; and 
-   the attribute of the target model that defines the unique constraint is <code>display_name</code>
+* the field <code>attendee_id</code> initially contains the string value "My Name is Smith" ;
+* the target model ActiveRecord class is <code>Attendee</code>; and 
+* the attribute of the target model that defines the unique constraint is <code>display_name</code>
 
 Then to replace the string value with the actual id of the belongs_to association:
 
@@ -651,6 +651,17 @@ After the transform :foreign_key_lookup is finished the field :attendee_id will 
 If the @:default@ option is not provided then a warning will be generated on the console if the lookup fails.   In that case the field value will be changed to nil.   
 
 A @:cache@ option is also available  that will preload the FK mappings if the underlying resolver supports it. This is currently supported by SQLResolver.
+
+h4. Built-in resolvers
+
+The foreign key lookup transform includes a number of built-in resolvers (although you can write your own easily):
+
+* ActiveRecordResolver
+* SQLResolver
+* IncrementalCacheSQLResolver
+* FlatFileResolver
+
+Please read "foreign_key_lookup_transform.rb":https://github.com/activewarehouse/activewarehouse-etl/blob/master/lib/etl/transform/foreign_key_lookup_transform.rb#L59 for more information on required parameters.
 
 h3. Hierarchy Lookup Transform
 
