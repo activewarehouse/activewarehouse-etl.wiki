@@ -135,6 +135,8 @@ All parsers share the following common configuration elements:
 
 h3. Delimited Parser
 
+*Deprecation warning: the delimited parsed will be renamed to csv parser in the next release (change already committed to git master*
+
 The delimited parser will be used when the configuration Hash contains a :file element and a :parser element with a value of :delimited.
 
 The delimited parser includes the following configuration options:
