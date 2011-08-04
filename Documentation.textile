@@ -465,6 +465,8 @@ In addition, the following optional elements may be provided:
   <dd>Specify the column to use when comparing timestamps against the last successful ETL job execution for the current control file.</dd>
   <dt>:conditions</dt>
   <dd>Specifies an SQL fragment that will be added to the @WHERE@ clause to filter the rows that will be extracted</dd>
+  <dt>:query</dt>
+  <dd>Specifies a raw SQL query.  This can be used as an alternative to the configurations above.</dd>
 </dl>
 
 Given the following database table:
