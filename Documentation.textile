@@ -526,6 +526,27 @@ source :in, {
   :state
 ]</pre>
 
+_Large Resultsets and MySQL_
+
+When using MySQL as a database source you can run into problems if you want to pull a large number of records from a resultset (>100,000).  This is due to the way the Ruby MySQL drivers work,  they attempt to build in memory representations of all the results before returning them to Ruby.  This can be very heavy on memory and also means that you can't start processing any records until all are returns.  A workaround exists,  this allow us to bypass the Ruby MySQL gem and use the mysql command line tool directly to pull the data into Activewarehouse ETL.  We use the --quick option on the mysql command line which stops it trying to build in memory representations of all the data.  To use it simple add the option :mysqlstream => true.
+
+<pre class="ruby">
+source :in, {
+  :type => :database,
+  :target => :operational_database
+  :table => "people",
+  :join => "addresses on people.address_id = addresses.id",
+  :select => "people.email, addresses.city, addresses.state, people.created_at"
+  :conditions => "people.unsubscribed = 0 AND people.date_of_death IS NULL"
+  :order => "people.created_at",
+  :mysqlstream => true
+},
+[ 
+  :email,
+  :city,
+  :state
+]</pre>
+
 h2. Enumerable Extraction
 
 The enumerable source provides a means of injecting records into the ETL pipeline from any object that mixes in the Ruby Enumerable module. For example:
