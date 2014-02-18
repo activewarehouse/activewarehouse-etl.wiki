@@ -36,7 +36,7 @@ First create a database.yml in the directory of your ETL control files that cont
 etl_execution:
   database: rails_warehouse_etl_execution
   adapter: mysql
-  hostname: localhost
+  host:    localhost
   username: root
   password:
 </pre>
