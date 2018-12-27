@@ -1,6 +1,6 @@
 *This guide needs updating! Work in progress*
 
-h1. Introduction
+h1. Introduction.
 
 The largest and most complex phase of any data warehouse project is the Extract-Transform-Load process. This process involves the extraction of data from source systems, transformation of that data so it conforms to standardized values and conventions and loading of the data into the data warehouse. ActiveWarehouse ETL, a subproject of the ActiveWarehouse open source project, will help with the ETL development process.
 
